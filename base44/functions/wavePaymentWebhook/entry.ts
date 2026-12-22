@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { confirmTicketPayment } from '../../shared/confirmTicketPayment.ts';
+import { startPaidTracking } from '../../shared/distribution.ts';
 
 async function verifySignature(rawBody: string, header: string, secret: string) {
   const parts = String(header || '').split(',');
@@ -48,6 +49,19 @@ Deno.serve(async (req) => {
     }
 
     const base44 = createClientFromRequest(req);
+    // Paiement distribution artiste : démarre automatiquement le suivi,
+    // même si Sunu n'est pas connecté.
+    if (String(session.client_reference || '').startsWith('dist:')) {
+      const subId = String(session.client_reference).slice(5);
+      const subs = await base44.asServiceRole.entities.DistributionSubmission.filter({ id: subId });
+      const sub = subs[0];
+      if (!sub) return new Response('Submission not found', { status: 404 });
+      if (session.currency !== 'XOF' || Math.round(Number(session.amount)) !== Math.round(Number(sub.payment_amount))) {
+        return new Response('Payment mismatch', { status: 409 });
+      }
+      await startPaidTracking(base44, sub, String(session.transaction_id || session.id));
+      return Response.json({ received: true });
+    }
     const rows = await base44.asServiceRole.entities.Ticket.filter({ wave_checkout_id: String(session.id) });
     const ticket = rows[0];
     if (!ticket) return new Response('Ticket not found', { status: 404 });

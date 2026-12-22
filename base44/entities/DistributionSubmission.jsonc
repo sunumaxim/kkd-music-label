@@ -1,0 +1,65 @@
+{
+  "name": "DistributionSubmission",
+  "type": "object",
+  "properties": {
+    "artist_email": { "type": "string", "description": "Email du compte artiste (propriétaire du suivi)" },
+    "artist_id": { "type": "string", "description": "Artiste du catalogue lié, si connu" },
+    "artist_name": { "type": "string", "description": "Nom d'artiste exact" },
+    "title": { "type": "string", "description": "Titre exact de la sortie" },
+    "featuring": { "type": "string", "description": "Artistes invités, noms exacts" },
+    "audio_file_url": { "type": "string", "description": "Master audio envoyé par l'artiste (WAV/FLAC recommandé)" },
+    "audio_file_name": { "type": "string" },
+    "cover_url": { "type": "string", "description": "Pochette 3000x3000" },
+    "songwriter": { "type": "string", "description": "Auteur-compositeur" },
+    "producer": { "type": "string", "description": "Producteur" },
+    "cover_designer": { "type": "string", "description": "Crédit pochette (Cover Designer)" },
+    "explicit": { "type": "boolean", "default": false },
+    "genre": { "type": "string" },
+    "secondary_genre": { "type": "string" },
+    "language": { "type": "string", "default": "Français" },
+    "desired_release_date": { "type": "string", "format": "date" },
+    "lyrics": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["recu", "en_preparation", "soumis_onerpm", "approuve", "en_ligne", "refuse"],
+      "default": "recu",
+      "description": "Reçu, en préparation, soumis ONErpm, approuvé, en ligne"
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": ["en_attente", "paye", "rembourse", "offert"],
+      "default": "en_attente",
+      "description": "Le paiement confirmé déclenche automatiquement la file prioritaire et le suivi"
+    },
+    "payment_amount": { "type": "number", "default": 0, "description": "Frais de distribution en FCFA (paramétrable admin)" },
+    "payment_method": { "type": "string", "enum": ["wave", "orange_money", "manuel", "offert"], "default": "wave" },
+    "payment_reference": { "type": "string" },
+    "wave_checkout_id": { "type": "string" },
+    "paid_at": { "type": "string", "format": "date-time" },
+    "priority": { "type": "boolean", "default": false, "description": "Payé, à soumettre en priorité" },
+    "contract_acceptance_id": { "type": "string", "description": "Acceptation horodatée du contrat renforcé" },
+    "artist_share_percent": { "type": "number", "description": "Part artiste selon contrat (défaut paramétrable)" },
+    "label_share_percent": { "type": "number", "description": "Commission KKDmusic selon contrat" },
+    "isrc": { "type": "string", "description": "ISRC au nom du label" },
+    "upc": { "type": "string", "description": "UPC au nom du label" },
+    "onerpm_album_id": { "type": "string" },
+    "platform_links": { "type": "object", "default": {}, "description": "Liens Spotify/Apple/Deezer/YouTube/TikTok/Boomplay…" },
+    "stats": { "type": "object", "default": {}, "description": "Chiffres quand disponibles (écoutes, revenus, période)" },
+    "status_history": {
+      "type": "array", "default": [],
+      "items": { "type": "object", "properties": {
+        "status": { "type": "string" }, "label": { "type": "string" },
+        "message": { "type": "string" }, "at": { "type": "string" }, "by": { "type": "string" }
+      } },
+      "description": "Journal de suivi visible par l'artiste"
+    },
+    "admin_notes": { "type": "string", "description": "Notes internes label" }
+  },
+  "required": ["artist_email", "artist_name", "title"],
+  "rls": {
+    "create": { "created_by_id": "{{user.id}}" },
+    "read": { "$or": [ { "data.artist_email": "{{user.email}}" }, { "created_by_id": "{{user.id}}" }, { "user_condition": { "role": "admin" } } ] },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

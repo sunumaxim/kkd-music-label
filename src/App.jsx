@@ -23,6 +23,8 @@ const ControleLayout = lazy(() => import('./components/layout/ControleLayout'));
 
 // Partner
 const PartnerDashboard = lazy(() => import('./pages/partner/PartnerDashboard.jsx'));
+const DistributionEspace = lazy(() => import('./pages/partner/DistributionEspace.jsx'));
+const AdminDistribution = lazy(() => import('./pages/admin/AdminDistribution.jsx'));
 
 // Public pages
 const Home = lazy(() => import('./pages/Home'));
@@ -170,6 +172,7 @@ const AuthenticatedApp = () => {
       {/* Partner dashboard (protected) */}
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route path="/mon-espace" element={<PartnerDashboard />} />
+        <Route path="/mon-espace/distribution" element={<DistributionEspace />} />
       </Route>
 
       {/* Contrôle d'accès — sous-domaine isolé (controle.kkdmusic.com) */}
@@ -186,6 +189,7 @@ const AuthenticatedApp = () => {
           <Route path="/admin/utilisateurs" element={<AdminUsers />} />
           <Route path="/admin/artistes" element={<AdminArtists />} />
           <Route path="/admin/sorties" element={<AdminReleases />} />
+          <Route path="/admin/distribution" element={<AdminDistribution />} />
           <Route path="/admin/videos" element={<AdminVideos />} />
           <Route path="/admin/actualites" element={<AdminNews />} />
           <Route path="/admin/evenements" element={<AdminEvents />} />

@@ -1,0 +1,24 @@
+{
+  "name": "ArtistContract",
+  "type": "object",
+  "properties": {
+    "artist_email": { "type": "string" },
+    "artist_id": { "type": "string" },
+    "artist_name": { "type": "string" },
+    "contract_version": { "type": "string", "default": "renforce-2026-12-22" },
+    "status": { "type": "string", "enum": ["accepte", "expire", "resilie"], "default": "accepte" },
+    "accepted_name": { "type": "string", "description": "Nom tapé par l'artiste valant signature" },
+    "accepted_at": { "type": "string", "format": "date-time", "description": "Acceptation horodatée" },
+    "user_agent": { "type": "string" },
+    "settings_snapshot": { "type": "object", "default": {}, "description": "Durée, partages, sort catalogue, délais au moment de l'acceptation" },
+    "starts_on": { "type": "string", "format": "date" },
+    "ends_on": { "type": "string", "format": "date" }
+  },
+  "required": ["artist_email", "artist_name", "accepted_name", "accepted_at"],
+  "rls": {
+    "create": { "created_by_id": "{{user.id}}" },
+    "read": { "$or": [ { "data.artist_email": "{{user.email}}" }, { "user_condition": { "role": "admin" } } ] },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}
