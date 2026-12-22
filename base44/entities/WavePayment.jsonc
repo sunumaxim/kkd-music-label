@@ -10,7 +10,8 @@
       "type": "string",
       "enum": [
         "release",
-        "video"
+        "video",
+        "distribution_submission"
       ],
       "description": "Type de contenu"
     },
@@ -20,11 +21,11 @@
     },
     "item_title": {
       "type": "string",
-      "description": "Titre (d\u00e9normalis\u00e9)"
+      "description": "Titre (dénormalisé)"
     },
     "artist_name": {
       "type": "string",
-      "description": "Artiste (d\u00e9normalis\u00e9)"
+      "description": "Artiste (dénormalisé)"
     },
     "amount": {
       "type": "number",
@@ -33,11 +34,11 @@
     },
     "wave_reference": {
       "type": "string",
-      "description": "R\u00e9f\u00e9rence / ID de transaction Wave"
+      "description": "Référence / ID de transaction Wave"
     },
     "proof_file_url": {
       "type": "string",
-      "description": "Capture du re\u00e7u (facultatif)"
+      "description": "Capture du reçu (facultatif)"
     },
     "status": {
       "type": "string",

@@ -15,6 +15,7 @@ const navGroups = [
   { label: 'Catalogue & éditorial', links: [
     { label: 'Artistes', path: '/admin/artistes', icon: Users },
     { label: 'Sorties musicales', path: '/admin/sorties', icon: Music },
+    { label: 'Distribution ONErpm', path: '/admin/distribution', icon: UploadCloud },
     { label: 'Clips & vidéos', path: '/admin/videos', icon: Video },
     { label: 'Articles & actualités', path: '/admin/actualites', icon: Newspaper },
     { label: 'Soumissions à valider', path: '/admin/publications', icon: UploadCloud },

@@ -1,0 +1,22 @@
+{
+  "name": "DistributionSettings",
+  "type": "object",
+  "properties": {
+    "singleton_key": { "type": "string", "default": "default" },
+    "submission_fee_fcfa": { "type": "number", "default": 0, "description": "Frais payés par l'artiste par sortie, 0 = offert, à définir par Sunu" },
+    "contract_duration_years": { "type": "number", "default": 3, "description": "Choix ouvert Sunu : 2/3/5 ans" },
+    "artist_share_percent": { "type": "number", "default": 90, "description": "Défaut modèle actuel ; 5% commission évoqué = 95, à trancher" },
+    "label_share_percent": { "type": "number", "default": 10 },
+    "catalogue_fate": { "type": "string", "enum": ["A", "B", "C"], "default": "A", "description": "A recommandé : catalogue jusqu'au terme puis transfert ISRC conservés" },
+    "priority_days": { "type": "number", "default": 15, "description": "Délai de priorité nouvelles sorties : 15/30" },
+    "payout_days": { "type": "number", "default": 30, "description": "Versement Wave/Orange Money après réception : 15/30" },
+    "payout_threshold_fcfa": { "type": "number", "default": 0 }
+  },
+  "required": ["singleton_key"],
+  "rls": {
+    "create": { "user_condition": { "role": "admin" } },
+    "read": null,
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}
